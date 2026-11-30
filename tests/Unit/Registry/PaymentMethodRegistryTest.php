@@ -16,7 +16,9 @@ namespace Tests\Sylius\MolliePlugin\Unit\Registry;
 use Mollie\Api\Resources\Method;
 use PHPUnit\Framework\TestCase;
 use Sylius\MolliePlugin\Client\MollieApiClient;
+use Sylius\MolliePlugin\Model\ApiType;
 use Sylius\MolliePlugin\Model\PaymentMethod\Swish;
+use Sylius\MolliePlugin\Model\PaymentMethod\Wero;
 use Sylius\MolliePlugin\Registry\PaymentMethodRegistry;
 use Sylius\MolliePlugin\Registry\PaymentMethodRegistryInterface;
 
@@ -59,6 +61,34 @@ final class PaymentMethodRegistryTest extends TestCase
         $this->assertCount(1, $methods);
         $this->assertInstanceOf(Swish::class, $methods[0]);
         $this->assertSame('swish', $methods[0]->getMethodId());
+    }
+
+    public function testWeroIsRegisteredInGateways(): void
+    {
+        $this->assertArrayHasKey(Wero::WERO, PaymentMethodRegistryInterface::GATEWAYS);
+        $this->assertSame(Wero::class, PaymentMethodRegistryInterface::GATEWAYS[Wero::WERO]);
+    }
+
+    public function testAddsWeroMethod(): void
+    {
+        $mollieApiClientMock = $this->createMock(MollieApiClient::class);
+
+        $mollieMethod = new Method($mollieApiClientMock);
+        $mollieMethod->id = 'wero';
+        $mollieMethod->description = 'Wero';
+        $mollieMethod->minimumAmount = (object) ['value' => '0.01', 'currency' => 'EUR'];
+        $mollieMethod->maximumAmount = (object) ['value' => '10000.00', 'currency' => 'EUR'];
+        $mollieMethod->image = (object) ['svg' => 'https://www.mollie.com/external/icons/payment-methods/wero.svg'];
+        $mollieMethod->issuers = null;
+
+        $this->registry->add($mollieMethod);
+
+        $methods = $this->registry->getAllEnabled();
+
+        $this->assertCount(1, $methods);
+        $this->assertInstanceOf(Wero::class, $methods[0]);
+        $this->assertSame('wero', $methods[0]->getMethodId());
+        $this->assertSame(ApiType::PAYMENT_API_VALUE, $methods[0]->getPaymentType());
     }
 
     public function testIgnoresUnknownMethod(): void
