@@ -2,14 +2,18 @@ const {Mollie} = window;
 
 document.addEventListener('DOMContentLoaded', function () {
     const mollieData = document.querySelector('.online-online-payment__container');
-    if (!mollieData) {
-        return;
-    }
 
     let disableValidationMollieComponents = false;
     let selectedValue = false;
     let orderId = null;
     let qrCodeInterval = null;
+
+    showQrCodePopUp();
+
+    if (!mollieData) {
+        return;
+    }
+
     const orderTotalRow = document.getElementById('sylius-shop-checkout-summary-order-total');
     const initialOrderTotal = orderTotalRow ? orderTotalRow.textContent : null;
     const cardActiveClass = 'online-payment__item--active';
@@ -212,15 +216,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function isOrderSummaryPage() {
-        let currentURL = window.location.href;
-        let parts = currentURL.split('/');
+        let parts = window.location.pathname.split('/');
 
         return !!(parts[parts.length - 2] && parts[parts.length - 2] === 'order');
     }
 
     function extractOrderToken() {
-        let currentURL = window.location.href;
-        let parts = currentURL.split('/');
+        let parts = window.location.pathname.split('/');
         let orderToken = '';
 
         if (parts[parts.length - 2] && parts[parts.length - 2] === 'order') {
@@ -238,8 +240,6 @@ document.addEventListener('DOMContentLoaded', function () {
             fetchQrCode(qrCodeGetUrl);
         }
     }
-
-    showQrCodePopUp();
 
     function createPopup(qrCode, qrCodeMethod) {
         // Create popup container
