@@ -47,6 +47,7 @@ use Sylius\MolliePlugin\Model\PaymentMethod\SofortBanking;
 use Sylius\MolliePlugin\Model\PaymentMethod\Swish;
 use Sylius\MolliePlugin\Model\PaymentMethod\Trustly;
 use Sylius\MolliePlugin\Model\PaymentMethod\Twint;
+use Sylius\MolliePlugin\Model\PaymentMethod\Wero;
 
 interface PaymentMethodRegistryInterface
 {
@@ -83,6 +84,7 @@ interface PaymentMethodRegistryInterface
         PaymentMethod::SATISPAY => Satispay::class,
         PaymentMethod::PAYBYBANK => PayByBank::class,
         Swish::SWISH => Swish::class,
+        Wero::WERO => Wero::class,
     ];
 
     /** @return MethodInterface[] */
