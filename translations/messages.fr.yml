@@ -250,47 +250,47 @@ sylius_mollie:
         step_1:
             title: 'Laissez-moi vous aider'
             text: >-
-                <p>Merci d''avoir installé Mollie pour les services de paiement. Ce guide vous guidera dans la configuration.</p>
+                <p>Merci d'avoir installé Mollie pour les services de paiement. Ce guide vous guidera dans la configuration.</p>
             btnNext: 'Démarrer l''assistant d''intégration'
             btnBack: 'Passer, je sais comment ça fonctionne'
         step_2:
             title: 'Connectez-vous à votre compte Mollie'
             text: >-
-                <p>Pour synchroniser le plugin Mollie avec votre boutique, vous aurez besoin des clés API Mollie et de l''ID de profil.</p>
+                <p>Pour synchroniser le plugin Mollie avec votre boutique, vous aurez besoin des clés API Mollie et de l'ID de profil.</p>
             btnLogin: 'Se connecter à mon compte'
             btnRegister: 'Créer un compte Mollie'
         step_3:
             text: >-
-                <p>Maintenant que vous êtes connecté à Mollie, nous allons configurer l''environnement et les identifiants.</p>
-                <p>Test sera l''environnement par défaut dans le plugin.</p>
-                <p>Vous n''avez besoin de configurer qu''une seule fois pour avoir les environnements TEST + LIVE disponibles. Vous pouvez basculer facilement entre les deux.</p>
+                <p>Maintenant que vous êtes connecté à Mollie, nous allons configurer l'environnement et les identifiants.</p>
+                <p>Test sera l'environnement par défaut dans le plugin.</p>
+                <p>Vous n'avez besoin de configurer qu'une seule fois pour avoir les environnements TEST + LIVE disponibles. Vous pouvez basculer facilement entre les deux.</p>
         step_4:
             text: >-
                 <p>Remplissez vos informations correctes et cliquez sur "Clés API de test", cela retournera un résultat réussi ou échoué pour les environnements LIVE et TEST.</p>
         step_5:
             text: >-
-                <p>Ensuite, nous allons configurer les paramètres clés pour l''affichage de l''écran de paiement sur votre boutique.</p>
+                <p>Ensuite, nous allons configurer les paramètres clés pour l'affichage de l'écran de paiement sur votre boutique.</p>
         step_6:
             text: >-
-                <p>Activer les composants vous permet d''ajouter les champs nécessaires aux données du titulaire de la carte dans votre propre checkout.</p>
+                <p>Activer les composants vous permet d'ajouter les champs nécessaires aux données du titulaire de la carte dans votre propre checkout.</p>
                 <p>Si vous sélectionnez NON, les utilisateurs seront redirigés vers la page de paiement Mollie.</p>
                 <p>En savoir plus sur les composants Mollie <a href="https://www.mollie.com/en/news/post/better-checkout-flows-with-mollie-components" target="_blank">ici</a>.</p>
         step_7:
             text: >-
-                <p>Activer les paiements One-Click mémorise les préférences de paiement de vos consommateurs afin d'accélérer les paiements suivants. Votre consommateur n'aura pas besoin d'effectuer d''actions supplémentaires.</p>
+                <p>Activer les paiements One-Click mémorise les préférences de paiement de vos consommateurs afin d'accélérer les paiements suivants. Votre consommateur n'aura pas besoin d'effectuer d'actions supplémentaires.</p>
                 <p>En savoir plus sur les paiements One-Click <a href="https://help.mollie.com/hc/en-us/articles/115000671249-What-are-single-click-payments-and-how-does-it-work-" target="_blank">ici</a>.</p>
         step_8:
             text: >-
                 <p>Il est maintenant temps de personnaliser les fonctionnalités pour les méthodes de paiement individuelles.</p>
-                <p>Tout d''abord, sélectionnez le bouton "Charger les méthodes". Seules les méthodes activées dans votre compte Mollie seront affichées ici.</p>
-                <p>Ensuite, utilisez le sélecteur activer/désactiver pour contrôler celles qui s''afficheront sur le checkout de votre boutique.</p>
-                <p>Remarque : il est impossible de continuer l''onboarding guidé sans charger les méthodes de paiement.</p>
+                <p>Tout d'abord, sélectionnez le bouton "Charger les méthodes". Seules les méthodes activées dans votre compte Mollie seront affichées ici.</p>
+                <p>Ensuite, utilisez le sélecteur activer/désactiver pour contrôler celles qui s'afficheront sur le checkout de votre boutique.</p>
+                <p>Remarque : il est impossible de continuer l'onboarding guidé sans charger les méthodes de paiement.</p>
         step_9:
             text: >-
                 <p>Pour chaque méthode, vous pouvez entrer un titre personnalisé ici - il sera affiché sur la page de paiement de votre boutique.</p>
         step_10:
             text: >-
-                <p>Essayez de télécharger une image personnalisée pour l''icône de la méthode de paiement. Elle sera affichée sur la page de paiement de la boutique.</p>
+                <p>Essayez de télécharger une image personnalisée pour l'icône de la méthode de paiement. Elle sera affichée sur la page de paiement de la boutique.</p>
         step_11:
             text: >-
                 <p>Ici, vous pouvez créer des filtres pour des méthodes de paiement spécifiques à un pays - par exemple, si vous voulez que iDEAL n'apparaisse que pour les clients des Pays-Bas, choisissez "Sélectionner les pays" et sélectionnez les Pays-Bas.</p>
@@ -301,17 +301,17 @@ sylius_mollie:
             1:
                 title: 'API Paiements'
                 text: >-
-                    <p>Lorsque vous utilisez l''API Paiements, vous pouvez vouloir des détails supplémentaires pour correspondre les paiements aux commandes clients -- vous pouvez entrer ces valeurs ici mais assurez-vous d''utiliser les balises correctes fournies ci-dessous.</p>
+                    <p>Lorsque vous utilisez l'API Paiements, vous pouvez vouloir des détails supplémentaires pour correspondre les paiements aux commandes clients -- vous pouvez entrer ces valeurs ici mais assurez-vous d'utiliser les balises correctes fournies ci-dessous.</p>
             2:
                 title: 'API Commandes'
                 text: >-
-                    <p>Il s''agit de l''API recommandée par Mollie pour les boutiques en ligne car elle permet de créer des “commandes”. Une commande contient les informations personnelles d''un client (ex. adresse) et les produits commandés. Lorsqu''une commande est créée, un paiement correspondant sera créé automatiquement.</p>
+                    <p>Il s'agit de l'API recommandée par Mollie pour les boutiques en ligne car elle permet de créer des “commandes”. Une commande contient les informations personnelles d'un client (ex. adresse) et les produits commandés. Lorsqu'une commande est créée, un paiement correspondant sera créé automatiquement.</p>
         step_14:
             text: >-
                 <p>Si vous avez des frais que vous répercuterez sur le consommateur, vous pouvez les ajouter ici. Lire plus sur les frais <a href="https://help.mollie.com/hc/en-us/articles/360012564454-Can-I-pass-over-the-costs-for-the-use-of-a-payment-method-to-my-customers-" target="_blank">ici</a>.</p>
         step_15:
             text: >-
-                <p>N'oubliez pas d''enregistrer vos configurations.</p>
+                <p>N'oubliez pas d'enregistrer vos configurations.</p>
         step_16:
             title: 'Vous êtes prêt !'
             text: >-
