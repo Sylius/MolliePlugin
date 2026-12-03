@@ -17,14 +17,26 @@ use Sylius\Bundle\PayumBundle\Model\GatewayConfigInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
+use Symfony\Component\HttpFoundation\UriSigner;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class MolliePaymentConfigurationProvider
 {
     private const MOLLIE_PAYMENT_METHOD_NAME = 'mollie';
 
-    public function __construct(private readonly UrlGeneratorInterface $urlGenerator)
-    {
+    public function __construct(
+        private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly ?UriSigner $uriSigner = null,
+    ) {
+        if (null === $this->uriSigner) {
+            trigger_deprecation(
+                'sylius/mollie-plugin',
+                '3.3',
+                'Not passing UriSigner to %s is deprecated and will be required from 4.0. ' .
+                'Without it the redirect URL is not signed and the "sylius_mollie_shop_payum" route rejects it.',
+                self::class,
+            );
+        }
     }
 
     public function supports(PaymentMethodInterface $paymentMethod): bool
@@ -75,7 +87,7 @@ class MolliePaymentConfigurationProvider
             'amount' => $details['amount'] ?? null,
             'customerId' => $details['customerId'] ?? null,
             'description' => $details['description'] ?? null,
-            'redirectUrl' => $redirectUrl,
+            'redirectUrl' => $this->uriSigner?->sign($redirectUrl) ?? $redirectUrl,
             'webhookUrl' => $webhookUrl,
             'metadata' => $details['metadata'] ?? null,
             'locale' => $details['locale'] ?? null,
