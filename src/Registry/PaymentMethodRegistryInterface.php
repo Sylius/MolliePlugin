@@ -22,6 +22,7 @@ use Sylius\MolliePlugin\Model\PaymentMethod\Bancontact;
 use Sylius\MolliePlugin\Model\PaymentMethod\BankTransfer;
 use Sylius\MolliePlugin\Model\PaymentMethod\Belfius;
 use Sylius\MolliePlugin\Model\PaymentMethod\Billie;
+use Sylius\MolliePlugin\Model\PaymentMethod\Bizum;
 use Sylius\MolliePlugin\Model\PaymentMethod\Blik;
 use Sylius\MolliePlugin\Model\PaymentMethod\CreditCard;
 use Sylius\MolliePlugin\Model\PaymentMethod\DirectDebit;
@@ -85,6 +86,7 @@ interface PaymentMethodRegistryInterface
         PaymentMethod::PAYBYBANK => PayByBank::class,
         Swish::SWISH => Swish::class,
         Wero::WERO => Wero::class,
+        Bizum::BIZUM => Bizum::class,
     ];
 
     /** @return MethodInterface[] */
