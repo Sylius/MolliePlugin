@@ -1,13 +1,4 @@
-# UPGRADE FROM 3.3.5 TO 3.3.6
-
-1. Run `yarn install` and `yarn build` to rebuild the shop assets. The bundled
-   `assets/shop/js/mollie/app.js` has changed and the QR code removal fix does not take effect
-   until it is rebuilt.
-
-   Only the `remove-code` call is affected: the order token it sends is now read from
-   `window.location.pathname` instead of `window.location.href`. The `get-code` and `thank-you`
-   endpoints keep using `orderId`. If you have overridden `app.js`, apply the same change to
-   `isOrderSummaryPage()` and `extractOrderToken()`.
+# UPGRADE FROM 3.3.6 TO 3.3.7
 
 1. The `sylius_mollie_shop_payum` route (`GET /{_locale}/complete-payment`) now requires a signed URL.
    The return address the plugin hands to Mollie for QR-code payments and for payments configured
@@ -30,6 +21,17 @@
      rejects it.
 
    If you have overridden these service definitions, add the `uri_signer` service to their arguments.
+
+# UPGRADE FROM 3.3.5 TO 3.3.6
+
+1. Run `yarn install` and `yarn build` to rebuild the shop assets. The bundled
+   `assets/shop/js/mollie/app.js` has changed and the QR code removal fix does not take effect
+   until it is rebuilt.
+
+   Only the `remove-code` call is affected: the order token it sends is now read from
+   `window.location.pathname` instead of `window.location.href`. The `get-code` and `thank-you`
+   endpoints keep using `orderId`. If you have overridden `app.js`, apply the same change to
+   `isOrderSummaryPage()` and `extractOrderToken()`.
 
 # UPGRADE FROM 3.3.3 TO 3.3.4
 
