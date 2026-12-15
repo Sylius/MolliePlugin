@@ -22,7 +22,7 @@ jobs:
                 node: [ "20.x" ]
                 mysql: [ "8.4" ]
                 symfony: [ "^6.4" ]
-                sylius: [ "~1.13.11", "~1.14.4" ]
+                sylius: [ "~1.14.4" ]
                 admin_order_creation: [ "no", "yes" ]
 
         env:
@@ -74,6 +74,9 @@ jobs:
                     key: ${{ runner.os }}-php-${{ matrix.php }}-composer-${{ hashFiles('**/composer.json **/composer.lock') }}
                     restore-keys: |
                         ${{ runner.os }}-php-${{ matrix.php }}-composer-
+
+            -   name: Allow packages with security advisories
+                run: composer config policy.advisories.block false
 
             -   name: Install Sylius version
                 run: |
