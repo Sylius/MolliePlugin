@@ -1,3 +1,27 @@
+# UPGRADE FROM 2.2.9 TO 2.2.10
+
+1. The `sylius_mollie_plugin_payum` route (`GET /{_locale}/complete-payment`) now requires a signed URL.
+   The return address the plugin hands to Mollie for QR-code payments and for payments configured
+   through the Shop API is signed with Symfony's `UriSigner`, and the route answers `HTTP 404` to any
+   request whose signature is missing or does not match, before the order is loaded.
+
+   - Payments started before the upgrade carry an unsigned return address. Their status is still
+     updated by the webhook, but the customer coming back from Mollie lands on a `404` page.
+   - The signature covers the whole address, query string included. Do not append parameters to the
+     `redirectUrl` returned by the Shop API payment configuration endpoint.
+   - If you build links to this route yourself, sign them with the `uri_signer` service.
+
+1. Constructor changes:
+
+   - `Sylius\MolliePlugin\Controller\Shop\PayumController` and
+     `Sylius\MolliePlugin\Controller\Shop\QrCodeAction` take a
+     `Symfony\Component\HttpKernel\UriSigner` as a new last argument.
+   - `Sylius\MolliePlugin\Api\MolliePaymentConfigurationProvider` takes it as an optional second
+     argument. Not passing it is deprecated: the redirect URL is then left unsigned and the route
+     rejects it.
+
+   If you have overridden these service definitions, add the `uri_signer` service to their arguments.
+
 # UPGRADE FROM 2.2.8 TO 2.2.9
 
 1. Run `yarn install` and `yarn build` to rebuild the shop assets. The bundled

@@ -30,6 +30,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\UriSigner;
 use Symfony\Component\Routing\RouterInterface;
 
 final class PayumController
@@ -44,6 +45,7 @@ final class PayumController
         private readonly RouterInterface $router,
         private readonly FactoryInterface|StateMachineInterface $stateMachineFactory,
         private readonly EntityManagerInterface $entityManager,
+        private readonly UriSigner $uriSigner,
     ) {
         if ($this->stateMachineFactory instanceof FactoryInterface) {
             trigger_deprecation(
@@ -60,6 +62,10 @@ final class PayumController
 
     public function __invoke(Request $request): Response
     {
+        if (!$this->uriSigner->checkRequest($request)) {
+            throw new NotFoundHttpException('Order not found.');
+        }
+
         $orderId = $request->get('orderId');
         /** @var OrderInterface|null $order */
         $order = $this->orderRepository->findOneBy(['id' => $orderId]);

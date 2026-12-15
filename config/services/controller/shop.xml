@@ -37,6 +37,7 @@
             <argument type="service" id="router" />
             <argument type="service" id="sylius_mollie.repository.mollie_gateway_config"/>
             <argument type="service" id="sylius_mollie.converter.int_to_string"/>
+            <argument type="service" id="uri_signer"/>
         </service>
 
         <service id="sylius_mollie.controller.shop.credit_card_translation" class="Sylius\MolliePlugin\Controller\Shop\CreditCardTranslationController">
@@ -49,6 +50,7 @@
             <argument type="service" id="router" />
             <argument type="service" id="SM\Factory\Factory"/>
             <argument type="service" id="doctrine.orm.default_entity_manager"/>
+            <argument type="service" id="uri_signer"/>
         </service>
 
         <service id="sylius_mollie.controller.shop.payment_webhook" class="Sylius\MolliePlugin\Controller\Shop\PaymentWebhookController">
