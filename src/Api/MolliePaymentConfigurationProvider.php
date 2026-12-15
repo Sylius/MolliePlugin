@@ -26,17 +26,8 @@ class MolliePaymentConfigurationProvider
 
     public function __construct(
         private readonly UrlGeneratorInterface $urlGenerator,
-        private readonly ?UriSigner $uriSigner = null,
+        private readonly UriSigner $uriSigner,
     ) {
-        if (null === $this->uriSigner) {
-            trigger_deprecation(
-                'sylius/mollie-plugin',
-                '2.2',
-                'Not passing UriSigner to %s is deprecated and will be required from 3.0. ' .
-                'Without it the redirect URL is not signed and the "sylius_mollie_plugin_payum" route rejects it.',
-                self::class,
-            );
-        }
     }
 
     public function supports(PaymentMethodInterface $paymentMethod): bool
@@ -87,7 +78,7 @@ class MolliePaymentConfigurationProvider
             'amount' => $details['amount'] ?? null,
             'customerId' => $details['customerId'] ?? null,
             'description' => $details['description'] ?? null,
-            'redirectUrl' => $this->uriSigner?->sign($redirectUrl) ?? $redirectUrl,
+            'redirectUrl' => $this->uriSigner->sign($redirectUrl),
             'webhookUrl' => $webhookUrl,
             'metadata' => $details['metadata'] ?? null,
             'locale' => $details['locale'] ?? null,
