@@ -57,6 +57,7 @@ return static function (ContainerConfigurator $container) {
             service('router'),
             service('sylius_mollie.repository.mollie_gateway_config'),
             service('sylius_mollie.converter.int_to_string'),
+            service('uri_signer'),
         ]);
 
     $services->set('sylius_mollie.controller.shop.credit_card_translation', CreditCardTranslationController::class)
@@ -69,6 +70,7 @@ return static function (ContainerConfigurator $container) {
             service('router'),
             service('sylius_abstraction.state_machine'),
             service('doctrine.orm.default_entity_manager'),
+            service('uri_signer'),
         ]);
 
     $services->set('sylius_mollie.controller.shop.payment_webhook', PaymentWebhookController::class)
