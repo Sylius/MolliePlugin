@@ -13,12 +13,10 @@
 
 1. Constructor changes:
 
-   - `Sylius\MolliePlugin\Controller\Shop\PayumController` and
-     `Sylius\MolliePlugin\Controller\Shop\QrCodeAction` take a
+   - `Sylius\MolliePlugin\Controller\Shop\PayumController`,
+     `Sylius\MolliePlugin\Controller\Shop\QrCodeAction` and
+     `Sylius\MolliePlugin\Api\MolliePaymentConfigurationProvider` take a
      `Symfony\Component\HttpFoundation\UriSigner` as a new last argument.
-   - `Sylius\MolliePlugin\Api\MolliePaymentConfigurationProvider` takes it as an optional second
-     argument. Not passing it is deprecated: the redirect URL is then left unsigned and the route
-     rejects it.
 
    If you have overridden these service definitions, add the `uri_signer` service to their arguments.
 
