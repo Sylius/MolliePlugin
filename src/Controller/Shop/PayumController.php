@@ -53,7 +53,7 @@ final class PayumController
             throw new NotFoundHttpException('Order not found.');
         }
 
-        $orderId = $request->get('orderId');
+        $orderId = $request->query->get('orderId');
         /** @var OrderInterface|null $order */
         $order = $this->orderRepository->findOneBy(['id' => $orderId]);
 
