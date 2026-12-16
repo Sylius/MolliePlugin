@@ -23,7 +23,10 @@ return static function (ContainerConfigurator $container) {
     $services = $container->services();
 
     $services->set('sylius_mollie.api.payment_configuration_provider.mollie', MolliePaymentConfigurationProvider::class)
-        ->args([service('router')])
+        ->args([
+            service('router'),
+            service('uri_signer'),
+        ])
         ->tag('sylius.api.payment_method_handler');
 
     $services->set('sylius_mollie.api.controller.get_mollie_methods', GetMollieMethodsAction::class)
