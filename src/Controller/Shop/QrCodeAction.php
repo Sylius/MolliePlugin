@@ -30,6 +30,7 @@ use Sylius\MolliePlugin\Resolver\MollieApiClientKeyResolverInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\UriSigner;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 final class QrCodeAction
@@ -45,6 +46,7 @@ final class QrCodeAction
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly RepositoryInterface $methodRepository,
         private readonly IntToStringConverterInterface $intToStringConverter,
+        private readonly UriSigner $uriSigner,
     ) {
     }
 
@@ -153,7 +155,7 @@ final class QrCodeAction
         $redirectUrl .= '?orderId=' . $order->getId();
         $webhookUrl .= '?orderId=' . $order->getId();
         $molliePayment->setWebhookUrl($webhookUrl);
-        $molliePayment->setRedirectUrl($redirectUrl);
+        $molliePayment->setRedirectUrl($this->uriSigner->sign($redirectUrl));
 
         $metadata = new Metadata(
             $order->getId(),

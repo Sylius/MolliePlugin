@@ -26,6 +26,7 @@
             class="Sylius\MolliePlugin\Api\MolliePaymentConfigurationProvider"
         >
             <argument type="service" id="router" />
+            <argument type="service" id="uri_signer" />
 
             <tag name="sylius.api.payment_method_handler" />
         </service>
