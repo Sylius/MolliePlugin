@@ -212,7 +212,10 @@ $(function () {
 
         if (cartVariantDetails) {
             let qrCodeGetUrl = cartVariantDetails.getAttribute('data-getQrCode');
-            fetchQrCode(qrCodeGetUrl);
+            // Only the checkout summary names the address; the cart page renders the element without it
+            if (qrCodeGetUrl) {
+                fetchQrCode(qrCodeGetUrl);
+            }
         }
     }
 
