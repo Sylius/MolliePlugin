@@ -23,7 +23,7 @@ return static function (ContainerConfigurator $container) {
         ->public()
         ->args([
             service('sylius_mollie.repository.mollie_gateway_config'),
-            service('sylius.payment_methods_resolver.default')->nullOnInvalid(),
+            service('sylius.resolver.payment_methods.default')->nullOnInvalid(),
         ]);
 
     $services->alias(ApplePayEnabledCheckerInterface::class, 'sylius_mollie.apple_pay.checker.apple_pay_enabled');
